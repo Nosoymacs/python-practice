@@ -129,18 +129,37 @@ box[0].append(3)
 print(box)    # ([1, 2, 3], 'x')
 # box[0] = [9]   -> TypeError
 
-# 15. WHAT EACH OPERATION COSTS
+# 15. OTHER USEFUL TOOLS
+# sum, min, max, any, all and key= work with tuples exactly as with lists.
+
+values = (4, 1, 9, 3)
+print(sum(values), min(values), max(values))      # 17 1 9
+print(any(v > 8 for v in values))                 # True
+
+pairs = (("Ana", 9.5), ("Luis", 8))
+print(max(pairs, key=lambda pair: pair[1]))       # ('Ana', 9.5)
+
+# A comprehension builds a list, so wrap it in tuple() if you need a tuple
+squares = tuple(v * v for v in values)
+print(squares)                                    # (16, 1, 81, 9)
+
+# zip pairs the items of several tuples (or lists) by position
+names = ("Ana", "Luis")
+grades = (9.5, 8)
+print(tuple(zip(names, grades)))                  # (('Ana', 9.5), ('Luis', 8))
+
+# 16. WHAT EACH OPERATION COSTS
 # O(1): tuple[i], len(tuple)
 # O(n): x in tuple, tuple.index(x), tuple.count(x), slicing,
 #       tuple + tuple (it builds a new tuple), tuple(list)
 # Since a tuple cannot change, "adding" an item always copies everything.
 
-# 16. TUPLE OR LIST?
+# 17. TUPLE OR LIST?
 # Use a tuple for a fixed group of related values (a point, a record,
 # the result of a function). Use a list for a collection that grows,
 # shrinks or changes.
 
-# 17. THINGS TO AVOID
+# 18. THINGS TO AVOID
 # - Forgetting the comma in a tuple of one item: (5) is not a tuple.
 # - Building a big tuple by adding items one by one in a loop:
 #   each + copies the whole tuple. Use a list and convert at the end.
